@@ -15,7 +15,7 @@ DROP VIEW IF EXISTS v_delivered;
 CREATE VIEW v_delivered AS
 SELECT order_id, customer_id, order_purchase_timestamp,
        julianday(order_delivered_customer_date) - julianday(order_purchase_timestamp) AS delivery_days,
-       julianday(order_delivered_customer_date) - julianday(order_estimated_delivery_date) AS days_vs_estimate,
-       CASE WHEN order_delivered_customer_date > order_estimated_delivery_date THEN 1 ELSE 0 END AS is_late
+       julianday(date(order_delivered_customer_date)) - julianday(date(order_estimated_delivery_date)) AS days_vs_estimate,
+       CASE WHEN date(order_delivered_customer_date) > date(order_estimated_delivery_date) THEN 1 ELSE 0 END AS is_late
 FROM orders
 WHERE order_status = 'delivered' AND order_delivered_customer_date IS NOT NULL;

@@ -7,7 +7,7 @@
 5. **Payments:** credit card is 73.9% of payment rows, boleto 19.0%.
 6. **Reviews:** average score is about 4.0-4.3 in most months, with dips in Nov 2017 (3.91) and Feb-Mar 2018 (3.83, 3.75). Hypothesis for Day 2: these months had more late deliveries.
 7. **Geography:** Sao Paulo (SP) has 40,302 of 96,096 unique customers (about 42%).
-8. **Late delivery:** 8.1% of delivered orders arrived after the estimated date.
+8. **Late delivery:** 6.8% of delivered orders arrived after the estimated date.
 9. **Order value:** average order value is 137.75 (item price, excluding freight).
 10. **Customers:** 99,441 customer_ids but 96,096 unique people, so at most about 3.5% of customers ordered again.
 
@@ -20,8 +20,12 @@
 
 # Day 2 findings (funnel, delivery and reviews, sellers)
 
-1. **Funnel:** of 99,441 placed orders, 99.8% were approved, 98.2% reached the carrier, 97.0% were delivered and 96.4% were delivered and reviewed. Losses are small, so the main issue is the experience of delivered orders.
-2. **Delivery vs reviews:** on-time orders average 4.29 stars, orders late up to 3 days average 3.77, 3 to 7 days late average 2.32, and more than 7 days late average 1.73. Low scores (1-2 stars) rise from 9.2% to 78.4%. Satisfaction drops sharply after about 3 days of delay.
-3. **Monthly pattern:** the late rate peaked in Nov 2017 (14.3%), Feb 2018 (16.0%) and Mar 2018 (21.4%), the same months with lower average review scores. Aug 2018 (10.4% late, 4.26 average score) does not follow the pattern and needs follow-up.
-4. **Sellers:** among 623 sellers with at least 30 orders, average review falls from 4.28 (under 5% late) to 3.58 (20% or more late, only 19 sellers). The seller link is weaker than the order-level link because delays also come from carriers and distance.
-5. **Caveat:** these are associations from observational data. Delivery distance, product type and price may also affect both lateness and satisfaction (tested next with a controlled regression).
+"Late" means delivered on a later calendar date than the estimated date.
+
+1. **Funnel:** of 99,441 placed orders, 99.8% were approved, 98.2% reached the carrier, 97.0% were delivered and 96.4% were delivered and reviewed.
+2. **Delivery vs reviews:** average score is 4.29 on time, 3.29 at 1-3 days late, 2.10 at 4-7 days and 1.70 at 8+ days. The share of 1-2 star reviews rises from 9.3% to 79.3%.
+3. **Monthly pattern:** the late rate peaked in Nov 2017 (12.4%), Feb 2018 (14.1%) and Mar 2018 (19.0%), months with lower review scores. Correlation across 21 months is -0.80.
+4. **Sellers:** among 623 sellers with at least 30 orders, average review falls from 4.28 (under 5% late) to 3.54 (20% or more late, only 11 sellers).
+5. **Statistical check:** late orders average 2.27 stars vs 4.29 on time, a difference of -2.02 (95% bootstrap CI -2.06 to -1.98).
+6. **Controlled regression (OLS, robust SE):** vs on time, 1-3 days late is 0.99 lower, 4-7 days 2.18 lower and 8+ days 2.57 lower (all p < 0.001). R-squared is 0.196.
+7. **Limitations:** observational data. Product quality, wrong or damaged items and seller behaviour are not controlled for.

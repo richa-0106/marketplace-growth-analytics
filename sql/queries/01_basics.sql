@@ -36,11 +36,12 @@ GROUP BY month ORDER BY month;
 SELECT customer_state, COUNT(DISTINCT customer_unique_id) AS customers
 FROM customers GROUP BY customer_state ORDER BY customers DESC LIMIT 10;
 
--- 8. Share of delivered orders that arrived late
-SELECT ROUND(100.0 * SUM(order_delivered_customer_date > order_estimated_delivery_date)
+-- 8. Share of delivered orders that arrived after the promised date
+SELECT ROUND(100.0 * SUM(date(order_delivered_customer_date) > date(order_estimated_delivery_date))
              / COUNT(*), 1) AS late_pct
 FROM orders
 WHERE order_status = 'delivered' AND order_delivered_customer_date IS NOT NULL;
+
 
 -- 9. Average order value (item price only, excludes freight)
 SELECT ROUND(AVG(order_value), 2) AS aov
