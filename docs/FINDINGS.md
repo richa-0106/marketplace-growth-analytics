@@ -15,3 +15,13 @@
 - 8 orders are marked delivered but have no delivery date, and 6 canceled orders do have one. Delivery metrics use delivered orders with a date (96,470).
 - 768 orders have no review.
 - `order_reviews` has 99,224 rows but only 98,673 distinct reviewed orders. 547 orders have more than one review, so joining reviews to orders double-counts them. Review analysis keeps one review (the most recent) per order.
+
+
+
+# Day 2 findings (funnel, delivery and reviews, sellers)
+
+1. **Funnel:** of 99,441 placed orders, 99.8% were approved, 98.2% reached the carrier, 97.0% were delivered and 96.4% were delivered and reviewed. Losses are small, so the main issue is the experience of delivered orders.
+2. **Delivery vs reviews:** on-time orders average 4.29 stars, orders late up to 3 days average 3.77, 3 to 7 days late average 2.32, and more than 7 days late average 1.73. Low scores (1-2 stars) rise from 9.2% to 78.4%. Satisfaction drops sharply after about 3 days of delay.
+3. **Monthly pattern:** the late rate peaked in Nov 2017 (14.3%), Feb 2018 (16.0%) and Mar 2018 (21.4%), the same months with lower average review scores. Aug 2018 (10.4% late, 4.26 average score) does not follow the pattern and needs follow-up.
+4. **Sellers:** among 623 sellers with at least 30 orders, average review falls from 4.28 (under 5% late) to 3.58 (20% or more late, only 19 sellers). The seller link is weaker than the order-level link because delays also come from carriers and distance.
+5. **Caveat:** these are associations from observational data. Delivery distance, product type and price may also affect both lateness and satisfaction (tested next with a controlled regression).

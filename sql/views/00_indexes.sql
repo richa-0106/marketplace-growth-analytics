@@ -1,0 +1,10 @@
+CREATE INDEX IF NOT EXISTS idx_orders_order_id ON orders(order_id);
+CREATE INDEX IF NOT EXISTS idx_orders_customer_id ON orders(customer_id);
+CREATE INDEX IF NOT EXISTS idx_items_order_id ON order_items(order_id);
+CREATE INDEX IF NOT EXISTS idx_items_product_id ON order_items(product_id);
+CREATE INDEX IF NOT EXISTS idx_items_seller_id ON order_items(seller_id);
+CREATE INDEX IF NOT EXISTS idx_reviews_order_id ON order_reviews(order_id);
+CREATE INDEX IF NOT EXISTS idx_customers_customer_id ON customers(customer_id);
+CREATE INDEX IF NOT EXISTS idx_customers_unique_id ON customers(customer_unique_id);
+CREATE INDEX IF NOT EXISTS idx_products_product_id ON products(product_id);
+CREATE INDEX IF NOT EXISTS idx_payments_order_id ON order_payments(order_id);
